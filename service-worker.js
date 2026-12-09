@@ -1,5 +1,5 @@
-const CACHE = 'nextgen-tech-v3';
-const ASSETS = ['./index.html','./workshop.jpg','./laptop.jpg','./repair.jpg','./bench.jpg','./shelves.jpg','./office.jpg','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const CACHE = 'nextgen-tech-v4-1';
+const ASSETS = ['./index.html','./workshop-empty.jpg','./laptop.jpg','./repair.jpg','./bench.jpg','./shelves.jpg','./office.jpg','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('nextgen-tech-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
